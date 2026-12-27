@@ -1,0 +1,84 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Sales{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-title">Sales</div>
+    <div class="page-sub">All imported sale records</div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <a href="{{ url_for('main.import_page') }}" class="btn btn-primary">⬆ Import</a>
+    <a href="{{ url_for('main.export_csv') }}" class="btn">⬇ Export CSV</a>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Product</th>
+        <th>Marketplace</th>
+        <th>Gross</th>
+        <th>Fee</th>
+        <th>Net</th>
+        <th>Country</th>
+        <th>Referral</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for r in pagination.items %}
+    <tr>
+      <td style="color:var(--muted);white-space:nowrap">{{ r.sale_date or '—' }}</td>
+      <td>{{ r.product_name or '—' }}</td>
+      <td>
+        {% if r.marketplace == 'gumroad' %}
+          <span class="badge badge-blue">gumroad</span>
+        {% elif r.marketplace == 'payhip' %}
+          <span class="badge badge-green">payhip</span>
+        {% else %}
+          <span class="badge badge-yellow">{{ r.marketplace or '?' }}</span>
+        {% endif %}
+      </td>
+      <td style="font-weight:600">${{ "%.2f"|format(r.amount|float) }}</td>
+      <td style="color:var(--warning)">${{ "%.2f"|format(r.fee|float) }}</td>
+      <td style="color:var(--success);font-weight:600">${{ "%.2f"|format(r.net|float) }}</td>
+      <td style="color:var(--muted)">{{ r.buyer_country or '—' }}</td>
+      <td style="color:var(--muted);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.referral_source or '—' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:30px">
+      No sales yet. <a href="{{ url_for('main.import_page') }}">Import a CSV to get started</a>.
+    </td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if pagination.pages > 1 %}
+<div class="pagination">
+  {% if pagination.has_prev %}
+    <a href="{{ url_for('main.sales', page=pagination.prev_num) }}">← Prev</a>
+  {% endif %}
+  {% for p in pagination.iter_pages(left_edge=2, right_edge=2, left_current=2, right_current=2) %}
+    {% if p %}
+      {% if p == pagination.page %}
+        <span class="current">{{ p }}</span>
+      {% else %}
+        <a href="{{ url_for('main.sales', page=p) }}">{{ p }}</a>
+      {% endif %}
+    {% else %}
+      <span style="border:none;color:var(--muted)">…</span>
+    {% endif %}
+  {% endfor %}
+  {% if pagination.has_next %}
+    <a href="{{ url_for('main.sales', page=pagination.next_num) }}">Next →</a>
+  {% endif %}
+  <span style="border:none;color:var(--muted);font-size:12px;margin-left:8px">
+    {{ pagination.total }} total records
+  </span>
+</div>
+{% endif %}
+{% endblock %}
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->

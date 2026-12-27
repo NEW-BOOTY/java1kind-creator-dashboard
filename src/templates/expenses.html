@@ -1,0 +1,73 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Expenses{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-title">Expenses</div>
+    <div class="page-sub">Track business costs against your revenue</div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 2fr;gap:20px">
+  <!-- Add expense form -->
+  <div class="card">
+    <div class="card-title">Add Expense</div>
+    <form method="POST" action="{{ url_for('main.expenses') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field">
+        <label>Description</label>
+        <input type="text" name="description" placeholder="e.g. Hosting, Tools, Ads" required>
+      </div>
+      <div class="field">
+        <label>Amount ($)</label>
+        <input type="number" name="amount" step="0.01" min="0.01" required>
+      </div>
+      <div class="field">
+        <label>Category</label>
+        <select name="category">
+          <option value="general">General</option>
+          <option value="hosting">Hosting</option>
+          <option value="tools">Tools / Software</option>
+          <option value="advertising">Advertising</option>
+          <option value="contractor">Contractor</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Date</label>
+        <input type="date" name="expense_date">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Add Expense</button>
+    </form>
+  </div>
+
+  <!-- Expense list -->
+  <div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="stat-card" style="border:none;padding:0;background:none">
+        <div class="s-label">Total Expenses</div>
+        <div class="s-value" style="color:var(--danger)">${{ "%.2f"|format(total) }}</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Description</th><th>Category</th><th>Amount</th><th>Date</th></tr></thead>
+        <tbody>
+        {% for e in items %}
+        <tr>
+          <td>{{ e.description }}</td>
+          <td><span class="badge badge-yellow">{{ e.category }}</span></td>
+          <td style="color:var(--danger);font-weight:600">${{ "%.2f"|format(e.amount|float) }}</td>
+          <td style="color:var(--muted)">{{ e.expense_date or '—' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" style="text-align:center;color:var(--muted);padding:24px">No expenses recorded.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->

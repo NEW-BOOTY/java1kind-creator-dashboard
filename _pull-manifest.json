@@ -1,0 +1,177 @@
+{
+  "remote": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD",
+  "files": [
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/CHANGELOG.md",
+      "listed_size": 508,
+      "written_size": 508,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/INSTALL.md",
+      "listed_size": 545,
+      "written_size": 545,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/LICENSE.md",
+      "listed_size": 403,
+      "written_size": 403,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/QUICKSTART.md",
+      "listed_size": 606,
+      "written_size": 606,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/README.md",
+      "listed_size": 223,
+      "written_size": 223,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/SECURITY.md",
+      "listed_size": 595,
+      "written_size": 595,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/START-HERE.md",
+      "listed_size": 740,
+      "written_size": 740,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/SUPPORT.md",
+      "listed_size": 662,
+      "written_size": 662,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/VERSION",
+      "listed_size": 6,
+      "written_size": 6,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/install.sh",
+      "listed_size": 662,
+      "written_size": 662,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/migrations/001_initial.sql",
+      "listed_size": 223,
+      "written_size": 223,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/requirements.txt",
+      "listed_size": 186,
+      "written_size": 186,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/src/app.py",
+      "listed_size": 18298,
+      "written_size": 18298,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/src/core/dashboard_engine.py",
+      "listed_size": 12991,
+      "written_size": 12991,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/src/templates/analytics.html",
+      "listed_size": 6713,
+      "written_size": 6713,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/src/templates/base.html",
+      "listed_size": 8308,
+      "written_size": 8308,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/src/templates/dashboard.html",
+      "listed_size": 4011,
+      "written_size": 4011,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/src/templates/expenses.html",
+      "listed_size": 2722,
+      "written_size": 2722,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/src/templates/import.html",
+      "listed_size": 5788,
+      "written_size": 5788,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/src/templates/list.html",
+      "listed_size": 2666,
+      "written_size": 2666,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/src/templates/login.html",
+      "listed_size": 851,
+      "written_size": 851,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/src/templates/reports.html",
+      "listed_size": 4535,
+      "written_size": 4535,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/src/templates/sales.html",
+      "listed_size": 2980,
+      "written_size": 2980,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/src/templates/setup.html",
+      "listed_size": 1011,
+      "written_size": 1011,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/start.sh",
+      "listed_size": 800,
+      "written_size": 800,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/status.sh",
+      "listed_size": 424,
+      "written_size": 424,
+      "resumed": true
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/stop.sh",
+      "listed_size": 378,
+      "written_size": 378
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/tests/test_dashboard_engine.py",
+      "listed_size": 8174,
+      "written_size": 8174
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/10-DIGITAL-CREATOR-DASHBOARD/uninstall.sh",
+      "listed_size": 411,
+      "written_size": 411
+    }
+  ],
+  "skipped": []
+}

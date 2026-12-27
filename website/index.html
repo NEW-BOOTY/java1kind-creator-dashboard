@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Creator Business Dashboard — JAVA1KIND™</title>
+<meta name="description" content="Local-first dashboard that turns Gumroad and Payhip sales CSV exports into revenue analytics, expense tracking, and break-even analysis.">
+<style>
+:root{--bg:#0a0a0a;--panel:#161616;--panel2:#111;--gold:#c9a227;--gold2:#e3c565;--silver:#d7d7d7;--muted:#a8a8a8;--red:#b91c1c;--line:#2a2a2a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--silver);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+a{color:var(--gold2)}
+.bridge{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1.4rem;background:linear-gradient(180deg,#1c1c1c,#0d0d0d);border-bottom:2px solid var(--gold);font-family:Verdana,sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap}
+.bridge nav a{color:var(--silver);text-decoration:none;margin-left:1.1rem}
+.bridge nav a:hover{color:var(--gold2)}
+.rec{display:inline-block;width:.62rem;height:.62rem;border-radius:50%;background:var(--red);margin-right:.5rem;box-shadow:0 0 8px var(--red)}
+.hero{position:relative}
+.hero img{display:block;width:100%;height:min(72vh,640px);object-fit:cover}
+.hero .plate{position:absolute;left:0;bottom:0;max-width:640px;background:rgba(10,10,10,.88);border-top:3px solid var(--gold);border-right:3px solid var(--gold);padding:1.6rem 2rem}
+.kicker{font-family:Verdana,sans-serif;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+h1{font-size:clamp(1.9rem,4.5vw,3.1rem);line-height:1.12;color:#f2ead2;margin:.4rem 0}
+.plate p{color:var(--muted)}
+.btn{display:inline-block;margin-top:1rem;background:var(--gold);color:#111;font-family:Verdana,sans-serif;font-weight:bold;font-size:.85rem;letter-spacing:.06em;padding:.75rem 1.5rem;text-decoration:none;border-radius:2px}
+.btn:hover{background:var(--gold2)}
+main{max-width:1180px;margin:0 auto;padding:0 1.4rem}
+section{padding:3.2rem 0 0}
+h2{font-size:1.7rem;color:#f2ead2;border-bottom:1px solid var(--line);padding-bottom:.5rem}
+h2 .no{color:var(--red);font-family:Verdana,sans-serif;font-size:.85rem;vertical-align:super;margin-right:.5rem}
+.lede{color:var(--muted);max-width:760px;margin-top:.8rem}
+.strips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:1.6rem;border:1px solid var(--line)}
+.strip{background:linear-gradient(180deg,var(--panel),var(--panel2));border-right:1px solid var(--line);padding:1.2rem 1rem 1.4rem;text-align:center}
+.strip:last-child{border-right:none}
+.strip h3{font-size:1rem;color:var(--gold2);min-height:3rem}
+.fader{width:6px;height:110px;background:#000;border:1px solid #333;margin:1rem auto;position:relative}
+.fader i{position:absolute;left:50%;transform:translateX(-50%);width:34px;height:14px;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:2px}
+.strip p{font-size:.86rem;color:var(--muted);text-align:left}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:1.6rem}
+.meter{background:radial-gradient(ellipse at 50% 0%,#2a2110,var(--panel) 70%);border:1px solid var(--gold);padding:1.6rem;text-align:center}
+.meter .tier{font-family:Verdana,sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;color:var(--muted)}
+.meter .price{font-size:2.6rem;color:var(--gold2)}
+.meter .price sup{font-size:1rem;color:var(--red)}
+.meter p{color:var(--muted);font-size:.9rem}
+table{width:100%;border-collapse:collapse;margin-top:1.4rem;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.7rem .9rem;text-align:left;vertical-align:top}
+th{background:var(--panel);color:var(--gold2);font-family:Verdana,sans-serif;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+code{font-family:'Courier New',monospace;color:var(--gold2);background:#000;padding:.1rem .35rem}
+.notes{background:var(--panel2);border-left:4px solid var(--red);padding:1.4rem 1.8rem;margin-top:1.6rem}
+.notes li{margin:.45rem 0 .45rem 1.1rem;color:var(--muted)}
+.notes strong{color:var(--silver)}
+footer{margin-top:4rem;border-top:2px solid var(--gold);padding:1.6rem 1.4rem;text-align:center;color:var(--muted);font-size:.88rem}
+footer nav a{margin:0 .7rem}
+</style>
+</head>
+<body>
+<header class="bridge">
+  <span><span class="rec"></span>JAVA1KIND™ · J1K-DCB-010</span>
+  <nav><a href="#channels">Channels</a><a href="#pricing">Pricing</a><a href="#runs">How it runs</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:Java1kind@programmer.net">Contact</a></nav>
+</header>
+
+<div class="hero">
+  <img src="assets/hero.webp" alt="Black and gold mixing console with silver waveform ribbon">
+  <div class="plate">
+    <div class="kicker">Digital Creator Business Dashboard</div>
+    <h1>Every sale, on its own channel.</h1>
+    <p>Import your Gumroad and Payhip sales CSV exports and mix them into one local dashboard: gross and net revenue, marketplace fees, top products, monthly trend, expenses, profit, and break-even. Your numbers never leave your machine.</p>
+    <a class="btn" href="mailto:Java1kind@programmer.net?subject=Digital%20Creator%20Business%20Dashboard">Contact to buy</a>
+  </div>
+</div>
+
+<main>
+<section id="channels">
+  <h2><span class="no">01</span>The channel strips</h2>
+  <p class="lede">Six strips, each fed only by data you import. Nothing is fetched from Gumroad or Payhip, and no marketplace figure is ever invented — if you didn't import it, it isn't on the board.</p>
+  <div class="strips">
+    <div class="strip"><h3>CSV Import</h3><div class="fader"><i style="top:12%"></i></div><p>Gumroad and Payhip exports by file upload or paste. Content-hash deduplication: re-importing the same file adds nothing, and a new file's sales always come through.</p></div>
+    <div class="strip"><h3>Revenue Summary</h3><div class="fader"><i style="top:30%"></i></div><p>Gross, marketplace fees, net revenue, sale count, and average sale — computed with exact decimal arithmetic, not floating point.</p></div>
+    <div class="strip"><h3>Product &amp; Marketplace</h3><div class="fader"><i style="top:48%"></i></div><p>Per-product rankings and per-marketplace totals, so you can see which store and which title actually carries the month.</p></div>
+    <div class="strip"><h3>Monthly Trend</h3><div class="fader"><i style="top:22%"></i></div><p>Net revenue and sale count by month, plus a JSON analytics API at <code>/api/analytics</code> for your own tooling.</p></div>
+    <div class="strip"><h3>Expenses &amp; Profit</h3><div class="fader"><i style="top:60%"></i></div><p>Record hosting, tools, and ad spend; get net profit and margin against imported net revenue.</p></div>
+    <div class="strip"><h3>Break-Even &amp; Export</h3><div class="fader"><i style="top:40%"></i></div><p>Sales-per-month needed to cover fixed costs (rounded up, honestly), and a full sales CSV export with spreadsheet formula injection neutralized.</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2><span class="no">02</span>Pricing</h2>
+  <p class="lede">One-time license pricing. The software is identical at every tier; tiers differ in license scope — ask which fits your use.</p>
+  <div class="meters">
+    <div class="meter"><div class="tier">Introductory</div><div class="price"><sup>$</sup>6</div><p>For individual creators getting their first board set up.</p></div>
+    <div class="meter"><div class="tier">Professional</div><div class="price"><sup>$</sup>12</div><p>For creators running a store as a business.</p></div>
+    <div class="meter"><div class="tier">Commercial</div><div class="price"><sup>$</sup>19</div><p>For commercial use across a team or client work.</p></div>
+  </div>
+  <p class="lede">To buy, email <a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a>.</p>
+</section>
+
+<section id="runs">
+  <h2><span class="no">03</span>How it runs — the track sheet</h2>
+  <p class="lede">Self-hosted Python (Flask + SQLite). Docker is optional and never required; the plain Python path below is the supported one.</p>
+  <table>
+    <tr><th>Step</th><th>Command</th><th>What happens</th></tr>
+    <tr><td>Install</td><td><code>./install.sh</code></td><td>Creates a venv under <code>~/.java1kind/dcb/</code> and installs requirements.</td></tr>
+    <tr><td>Start</td><td><code>./start.sh</code></td><td>Dashboard at <code>http://127.0.0.1:5010</code>; first visit creates your single administrator account.</td></tr>
+    <tr><td>Stop</td><td><code>./stop.sh</code></td><td>Stops the local server. Data stays in SQLite on your machine.</td></tr>
+    <tr><td>Test</td><td><code>python -m pytest tests/ -v</code></td><td>Runs the bundled test suite (19 tests).</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="no">04</span>Session notes — limitations, stated plainly</h2>
+  <div class="notes"><ul>
+    <li><strong>CSV only.</strong> There is no Gumroad or Payhip API connection, sync, or webhook. You export, you import.</li>
+    <li><strong>Single administrator.</strong> One account, created at first run. No multi-user roles or team seats.</li>
+    <li><strong>Refunds are not parsed.</strong> Imported records carry a refunded amount of 0.00; refunded sales still count until you remove them.</li>
+    <li><strong>Amounts as exported.</strong> Figures are treated as USD; there is no currency conversion.</li>
+    <li><strong>Local server.</strong> It binds to 127.0.0.1 on Flask's built-in server. Put a real WSGI server and TLS in front before exposing it beyond your machine.</li>
+  </ul></div>
+</section>
+</main>
+
+<footer>
+  <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a></nav>
+  <p style="margin-top:.8rem">Copyright © 2026 Devin B. Royal. All Rights Reserved.</p>
+</footer>
+</body>
+</html>

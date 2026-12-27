@@ -1,0 +1,103 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-title">Dashboard</div>
+    <div class="page-sub">Your creator revenue at a glance</div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <a href="{{ url_for('main.import_page') }}" class="btn btn-primary">⬆ Import Sales</a>
+    <a href="{{ url_for('main.analytics') }}" class="btn">📊 Full Analytics</a>
+  </div>
+</div>
+
+<!-- Revenue cards -->
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="s-label">Total Gross Revenue</div>
+    <div class="s-value">${{ summary.total_gross }}</div>
+    <div class="s-sub">{{ summary.sale_count }} total sales</div>
+  </div>
+  <div class="stat-card">
+    <div class="s-label">Total Net Revenue</div>
+    <div class="s-value" style="color:var(--success)">${{ summary.total_net_revenue }}</div>
+    <div class="s-sub">after marketplace fees</div>
+  </div>
+  <div class="stat-card">
+    <div class="s-label">Total Fees Paid</div>
+    <div class="s-value" style="color:var(--warning)">${{ summary.total_marketplace_fees }}</div>
+    <div class="s-sub">marketplace cuts</div>
+  </div>
+  <div class="stat-card">
+    <div class="s-label">Total Refunded</div>
+    <div class="s-value" style="color:var(--danger)">${{ summary.total_refunded }}</div>
+    <div class="s-sub">chargebacks & refunds</div>
+  </div>
+  <div class="stat-card">
+    <div class="s-label">Average Sale</div>
+    <div class="s-value">${{ summary.average_sale }}</div>
+    <div class="s-sub">per transaction</div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+  <!-- Top Products -->
+  <div class="card">
+    <div class="card-title">Top 5 Products by Net Revenue</div>
+    {% if top5 %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Product</th><th>Sales</th><th>Net Rev</th></tr></thead>
+        <tbody>
+        {% for p in top5 %}
+        <tr>
+          <td style="color:var(--muted)">{{ loop.index }}</td>
+          <td>{{ p.product_name }}</td>
+          <td>{{ p.sale_count }}</td>
+          <td style="color:var(--success);font-weight:600">${{ p.total_net }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p style="color:var(--muted);font-size:13px">No sales data yet. <a href="{{ url_for('main.import_page') }}">Import your first CSV</a>.</p>
+    {% endif %}
+  </div>
+
+  <!-- Marketplace breakdown -->
+  <div class="card">
+    <div class="card-title">Revenue by Marketplace</div>
+    {% if marketplace %}
+      {% set total_net = namespace(val=0) %}
+      {% for m, d in marketplace.items() %}{% set total_net.val = total_net.val + d.total_net|float %}{% endfor %}
+      <div class="mkt-bar-wrap">
+      {% for m, d in marketplace.items() %}
+        {% set pct = (d.total_net|float / total_net.val * 100) if total_net.val > 0 else 0 %}
+        <div class="mkt-row">
+          <div class="mkt-label">{{ m }}</div>
+          <div class="mkt-track"><div class="mkt-fill" style="width:{{ pct|int }}%"></div></div>
+          <div class="mkt-val">${{ d.total_net }}</div>
+        </div>
+      {% endfor %}
+      </div>
+    {% else %}
+    <p style="color:var(--muted);font-size:13px">No marketplace data yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Quick import buttons -->
+<div class="card" style="margin-top:4px">
+  <div class="card-title">Quick Import</div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <a href="{{ url_for('main.import_page') }}#gumroad" class="btn btn-primary">⬆ Import Gumroad CSV</a>
+    <a href="{{ url_for('main.import_page') }}#payhip" class="btn">⬆ Import Payhip CSV</a>
+    <a href="{{ url_for('main.export_csv') }}" class="btn">⬇ Export All Sales</a>
+    <a href="{{ url_for('main.reports') }}" class="btn">📋 View Reports</a>
+  </div>
+</div>
+{% endblock %}
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->

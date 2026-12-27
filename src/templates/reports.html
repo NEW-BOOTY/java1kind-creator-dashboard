@@ -1,0 +1,98 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-title">Reports</div>
+    <div class="page-sub">Net profit &amp; break-even analysis</div>
+  </div>
+</div>
+
+<!-- Revenue summary -->
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="s-label">Total Sales</div>
+    <div class="s-value">{{ summary.sale_count }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="s-label">Gross Revenue</div>
+    <div class="s-value">${{ summary.total_gross }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="s-label">Net Revenue</div>
+    <div class="s-value" style="color:var(--success)">${{ summary.total_net_revenue }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="s-label">Total Fees</div>
+    <div class="s-value" style="color:var(--warning)">${{ summary.total_marketplace_fees }}</div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+
+  <!-- Net profit -->
+  <div class="card">
+    <div class="card-title">Net Profit (after expenses)</div>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:4px">
+      <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border)">
+        <span style="color:var(--muted)">Net Revenue</span>
+        <span style="font-weight:600">${{ profit.net_revenue }}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border)">
+        <span style="color:var(--muted)">Total Expenses</span>
+        <span style="color:var(--danger);font-weight:600">− ${{ profit.total_expenses }}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border)">
+        <span style="color:var(--muted)">Net Profit</span>
+        <span style="font-size:22px;font-weight:800;color:{% if profit.net_profit|float >= 0 %}var(--success){% else %}var(--danger){% endif %}">
+          ${{ profit.net_profit }}
+        </span>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <span style="color:var(--muted)">Profit Margin</span>
+        <span style="font-weight:700;color:var(--accent)">{{ profit.profit_margin_pct }}%</span>
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <a href="{{ url_for('main.expenses') }}" class="btn btn-sm">Manage Expenses →</a>
+    </div>
+  </div>
+
+  <!-- Break-even analysis -->
+  <div class="card">
+    <div class="card-title">Break-Even Calculator</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:14px">
+      Enter your monthly fixed costs and average net revenue per sale to find how many sales you need to break even.
+    </p>
+    <form method="GET" action="{{ url_for('main.reports') }}">
+      <div class="field">
+        <label>Monthly Fixed Costs ($)</label>
+        <input type="number" name="fixed_costs" step="0.01" min="0" value="{{ fixed_costs }}" placeholder="e.g. 500.00" required>
+      </div>
+      <div class="field">
+        <label>Average Net Revenue per Sale ($)</label>
+        <input type="number" name="avg_sale" step="0.01" min="0.01" value="{{ avg_sale }}" placeholder="e.g. 42.00" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Calculate Break-Even</button>
+    </form>
+
+    {% if be_error %}
+    <div class="alert alert-error" style="margin-top:16px">{{ be_error }}</div>
+    {% endif %}
+    {% if be_result %}
+    <div style="margin-top:20px;padding:16px;background:var(--bg);border:1px solid var(--border);border-radius:8px">
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Break-Even Result</div>
+      <div style="font-size:36px;font-weight:800;color:var(--accent)">{{ be_result.break_even_sales_per_month }}</div>
+      <div style="font-size:13px;color:var(--muted)">sales needed per month</div>
+      <div style="margin-top:12px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px">
+        <div>Fixed costs: <strong style="color:var(--text)">${{ be_result.fixed_costs_monthly }}</strong></div>
+        <div>Avg net/sale: <strong style="color:var(--text)">${{ be_result.avg_net_per_sale }}</strong></div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->

@@ -1,0 +1,143 @@
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Import Sales{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-title">Import Sales Data</div>
+    <div class="page-sub">Upload a CSV export from Gumroad or Payhip</div>
+  </div>
+</div>
+
+<div id="result-banner" style="display:none" class="alert alert-success"></div>
+<div id="error-banner" style="display:none" class="alert alert-error"></div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('gumroad',this)">Gumroad</button>
+  <button class="tab-btn" onclick="switchTab('payhip',this)">Payhip</button>
+</div>
+
+<!-- Gumroad tab -->
+<div id="tab-gumroad" class="tab-pane active">
+  <div class="card">
+    <div class="card-title">Import Gumroad CSV</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">
+      Export from Gumroad → Analytics → Sales → Download CSV. Expected columns:
+      <code style="background:var(--bg);padding:1px 5px;border-radius:3px">Product Name, Created At, Price, Gumroad Fee, Country, Referrer</code>
+    </p>
+    <form id="form-gumroad" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field">
+        <label>Upload CSV File</label>
+        <input type="file" name="csv_file" accept=".csv,text/csv" id="gumroad-file">
+      </div>
+      <div style="text-align:center;color:var(--muted);font-size:12px;margin:8px 0">— or paste CSV text below —</div>
+      <div class="field">
+        <label>Paste CSV Text</label>
+        <textarea name="csv_text" id="gumroad-text" placeholder="Product Name,Created At,Price,Gumroad Fee,Country,Referrer&#10;AI Agency Kit,2026-01-15,49.00,4.90,US,https://twitter.com"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" id="btn-gumroad">⬆ Import Gumroad Sales</button>
+    </form>
+  </div>
+</div>
+
+<!-- Payhip tab -->
+<div id="tab-payhip" class="tab-pane">
+  <div class="card">
+    <div class="card-title">Import Payhip CSV</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">
+      Export from Payhip → Payments → Export. Expected columns:
+      <code style="background:var(--bg);padding:1px 5px;border-radius:3px">Product, Date, Price, Fee, Country, Referral</code>
+    </p>
+    <form id="form-payhip" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field">
+        <label>Upload CSV File</label>
+        <input type="file" name="csv_file" accept=".csv,text/csv" id="payhip-file">
+      </div>
+      <div style="text-align:center;color:var(--muted);font-size:12px;margin:8px 0">— or paste CSV text below —</div>
+      <div class="field">
+        <label>Paste CSV Text</label>
+        <textarea name="csv_text" id="payhip-text" placeholder="Product,Date,Price,Fee,Country,Referral&#10;SaaS Starter Kit,2026-02-01,97.00,8.73,GB,https://google.com"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" id="btn-payhip">⬆ Import Payhip Sales</button>
+    </form>
+  </div>
+</div>
+
+<!-- Recent import jobs -->
+{% if recent %}
+<div class="card" style="margin-top:8px">
+  <div class="card-title">Recent Import Jobs</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Platform</th><th>Records</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody>
+      {% for job in recent %}
+      <tr>
+        <td><span class="badge badge-blue">{{ job.platform }}</span></td>
+        <td>{{ job.records_imported }}</td>
+        <td><span class="badge badge-green">{{ job.status }}</span></td>
+        <td style="color:var(--muted)">{{ job.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showBanner(msg, isError) {
+  const ok = document.getElementById('result-banner');
+  const err = document.getElementById('error-banner');
+  ok.style.display = 'none';
+  err.style.display = 'none';
+  if (isError) { err.textContent = msg; err.style.display = 'block'; }
+  else { ok.textContent = msg; ok.style.display = 'block'; }
+  window.scrollTo(0, 0);
+}
+
+function submitImport(formId, url, btnId) {
+  const form = document.getElementById(formId);
+  const btn = document.getElementById(btnId);
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Importing…';
+    const fd = new FormData(form);
+    try {
+      const res = await fetch(url, { method: 'POST', body: fd });
+      const data = await res.json();
+      if (data.ok) {
+        showBanner('✓ Import complete — ' + data.imported + ' records saved (parsed: ' + data.parsed + '). Total revenue in file: ' + data.total_revenue, false);
+        form.reset();
+        setTimeout(() => location.reload(), 1800);
+      } else {
+        showBanner('✗ ' + (data.error || 'Unknown error'), true);
+      }
+    } catch(ex) {
+      showBanner('✗ Network error: ' + ex, true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = btnId.includes('gumroad') ? '⬆ Import Gumroad Sales' : '⬆ Import Payhip Sales';
+    }
+  });
+}
+
+submitImport('form-gumroad', '{{ url_for("main.import_gumroad") }}', 'btn-gumroad');
+submitImport('form-payhip', '{{ url_for("main.import_payhip") }}', 'btn-payhip');
+
+// Activate tab from URL hash
+if (location.hash === '#payhip') switchTab('payhip', document.querySelectorAll('.tab-btn')[1]);
+</script>
+{% endblock %}
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
